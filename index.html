@@ -147,6 +147,31 @@ button:disabled{box-shadow:none}
 @keyframes appear-v07{from{opacity:0;transform:translateY(25px) scale(.5)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){#eggButton.mode-v07.hatched{opacity:0}}
 
+
+/* Velvet treasury — visual-only finish */
+body{background:radial-gradient(ellipse at top,#4c305c,#190e25 75%)}
+.wrap{background:repeating-linear-gradient(105deg,#ffffff05 0px,#ffffff00 1px,#0000000a 3px,#ffffff00 5px),radial-gradient(ellipse at 20% 12%,#9969ac66,transparent 52%),linear-gradient(110deg,#32183f 0%,#69427b 23%,#43244f 44%,#785087 64%,#382044 85%,#24132f);border-inline:3px double #c9a66c;box-shadow:0 0 45px #08040c99,inset 0 0 38px #180b29aa}
+.wrap::before{background:repeating-linear-gradient(112deg,transparent 0%,#e3b7ff12 9%,#16091c22 17%,transparent 27%);pointer-events:none}
+header{padding:20px 8px 24px;border-block:3px double #c6a16b;background:radial-gradient(ellipse at top,#d3a5ed20,transparent 75%)}
+h1{text-shadow:0 2px 2px #21102e,0 0 22px #e5bbff66}
+.card{border:1px solid #c6a16b;background:linear-gradient(155deg,#9565ab44 0%,transparent 29%),linear-gradient(120deg,#50315e,#2b173c 62%,#42264f);box-shadow:inset 0 0 0 3px #28172e,inset 0 0 0 4px #b08a545e,inset 0 2px 4px #f6d7ff55,0 9px 24px #10071988;backdrop-filter:none}
+.card h2{color:#fff1dc;text-shadow:0 2px 4px #1b0b28}
+.muted{color:#e0cde9}.notice{color:#efd5d8}
+button:not(.secondary):not(#eggButton){color:#fff5ff;border:2px solid #d8b77d;background:linear-gradient(180deg,#d8b0ef 0%,#9862ba 12%,#75429c 47%,#4b236c 50%,#63348b 88%,#a16ac2 100%);text-shadow:0 1px 3px #29133e;box-shadow:inset 0 1px 2px #fff4ffbb,inset 0 -2px 4px #25113988,0 4px 0 #24122e,0 6px 12px #10071977}
+button.secondary,.home-link{background:linear-gradient(180deg,#76518a,#40234f 48%,#301b40 51%,#4b2c5e);border:1px solid #c6a16b;color:#fff0cf;box-shadow:inset 0 1px #e9c7ff66,0 3px 6px #140a2488}
+button:not(#eggButton),.home-link{transition:filter .15s,transform .12s,box-shadow .12s}
+button:not(#eggButton):not(:disabled):active,.home-link:active{transform:translateY(2px);box-shadow:inset 0 2px 5px #160a2599}
+@media(hover:hover){button:not(#eggButton):not(:disabled):hover,.home-link:hover{filter:brightness(1.13)}}
+button:not(#eggButton):focus-visible,.home-link:focus-visible{outline:3px solid #fff0c8;outline-offset:3px}
+button:not(#eggButton):disabled{opacity:.48;box-shadow:none}
+#result,#hatchReward{background:radial-gradient(ellipse at top,#66417b,#281637 75%);border:1px solid #a78357;box-shadow:inset 0 3px 12px #13091f88}
+#hatchArea{border-radius:18px;background:radial-gradient(ellipse at 50% 72%,#b68acb55,transparent 57%),linear-gradient(110deg,#392046,#684378 45%,#382044);border:1px solid #b28c5e;margin-top:15px}
+#collection .relic-card{border-color:#c5a16b;background:linear-gradient(150deg,#e7c1ff22,transparent 38%),linear-gradient(125deg,#5c396e,#291738);box-shadow:inset 0 1px #f6dfff66,inset 0 0 0 3px #c4a06a22,0 5px 14px #13091e88}
+#collection .relic-card.catalog-locked{border-color:#a18a91;background:linear-gradient(145deg,#4c3a58,#2b2136)}
+.pill{border-color:#c6a16b;background:#28163888}
+.decor .light{opacity:.13}.decor .jewel{opacity:.65}
+@media(prefers-reduced-motion:reduce){button:not(#eggButton),.home-link{transition:none}}
+
 </style></head>
 <body><main class="wrap">
 <div class="decor lights" aria-hidden="true">
