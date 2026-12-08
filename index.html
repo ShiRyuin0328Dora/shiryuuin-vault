@@ -186,6 +186,32 @@ button:not(#eggButton):disabled{opacity:.48;box-shadow:none}
 @keyframes jewel-turn{0%,100%{transform:perspective(180px) rotateY(-22deg);filter:brightness(.94)}50%{transform:perspective(180px) rotateY(22deg);filter:brightness(1.22)}}
 @media(prefers-reduced-motion:reduce){.jewel .facet{animation:none!important}}
 
+
+/* Modular collection showcase */
+.showcase-room{border:3px double #d4b47d;border-radius:14px;padding:12px;background:linear-gradient(115deg,#d5e8ff12,transparent 30%,#e8d9ff0c 65%,transparent),linear-gradient(100deg,#291635,#573467 48%,#281634);box-shadow:inset 0 0 22px #10091caa,0 6px 16px #160b24aa}
+.showcase-label{font-family:serif;text-align:center;color:#ffe3ac;letter-spacing:.12em;margin:2px 0 14px;font-size:15px}
+#collection{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:start}
+#collection .relic-card{padding:0 5px 10px;border:1px solid #dfc9f45e;border-radius:8px;background:linear-gradient(135deg,#f4e8ff12,transparent 40%),radial-gradient(ellipse at 50% 0,#e8d5ff38,transparent 62%);box-shadow:inset 0 1px #ffffff55;overflow:hidden;text-align:center;min-width:0}
+#collection .relic-card::after{content:none}
+#collection .relic-card.catalog-locked{background:radial-gradient(ellipse at top,#e4d2ff12,transparent 65%);border-color:#c4a8ce44}
+.relic-display{margin:0;width:100%;padding:8px 0 0;display:block;position:relative;color:inherit}
+#collection button.relic-display{border:0;background:none;box-shadow:none;text-shadow:none;color:inherit;border-radius:6px;font-weight:inherit}
+#collection button.relic-display:active{transform:none;box-shadow:none}
+.relic-object{height:94px;display:grid;place-items:center;position:relative}
+.relic-object::after{content:"";position:absolute;bottom:5px;width:76%;height:12px;border-radius:50%;background:linear-gradient(180deg,#e9d6ff88,#9a6bb077 40%,#3a224e 65%,#d5b87a);box-shadow:0 4px 6px #170b25aa}
+.relic-crystal{width:65px;height:78px;z-index:1;background:var(--cut) center/contain no-repeat;filter:drop-shadow(0 0 7px #e1b7ff88);position:relative;animation:none}
+.relic-crystal::after{content:"✧";position:absolute;right:0;top:5px;color:#fff;text-shadow:0 0 8px white;font-size:18px}
+.relic-shelf{height:8px;margin:0 -5px 9px;background:linear-gradient(180deg,#f4eaffc9,#b6b7d24d 40%,#746b9a88 70%,#f6d6a0);box-shadow:0 3px 6px #10071988}
+#collection .relic-title{font-size:13px;overflow-wrap:anywhere;margin:5px 0;color:#fff1e1}
+#collection .relic-number{font-size:10px;letter-spacing:.08em}
+#collection .relic-state{font-size:10px;padding:3px 6px}
+.relic-detail{margin:14px 0 0;padding:12px;border:1px solid #c6a16b;border-radius:9px;background:#291638;color:#fff1dc}
+.relic-detail[hidden]{display:none}
+.relic-detail h3{font-size:17px;margin:0 0 5px}
+.relic-detail audio{max-width:100%}
+.relic-detail button.secondary{margin-top:10px}
+@media(max-width:520px){#collection{grid-template-columns:repeat(2,minmax(0,1fr))}.showcase-room{padding:9px}}
+
 </style></head>
 <body><main class="wrap">
 <div class="decor lights" aria-hidden="true">
@@ -211,7 +237,7 @@ button:not(#eggButton):disabled{opacity:.48;box-shadow:none}
 </section>
 <section class="card"><div class="mobile-gems" aria-hidden="true"><i class="jewel gold"><i class="facet"></i></i><i class="jewel blue"><i class="facet"></i></i><i class="jewel rose"><i class="facet"></i></i><i class="spark">✦</i></div><div class="row"><h2>💎 竜の秘宝庫</h2><span class="tag">特典ガチャ</span></div><p class="muted">N・R・SR・SSR・URの5段階。未所持の景品を優先！</p><p class="notice">🔒 本番用のガチャ券は、サーバーで一度だけ使用できる仕組みを準備中です。現在はまだ券の発行・使用はできません。</p><label for="ticketCode" class="muted">専用リンクに含まれるチケット番号（接続準備中）</label><input id="ticketCode" type="text" placeholder="チケット番号を入力" autocomplete="off" style="width:100%;margin-top:8px;padding:13px;background:#180f29;color:#f8ecff;border:1px solid #79558e;border-radius:12px"/><button id="premiumButton" disabled>🔒 特典ガチャ（準備中）</button><p id="ticketInfo" class="muted">現在は安全な抽選機能の実装待ちです。</p></section>
 <section class="card"><h2>✨ 召喚結果</h2><div id="result" aria-live="polite">宝物庫の扉は閉ざされている……</div></section>
-<section class="card"><h2>📖 秘宝図鑑</h2><p class="muted">竜の卵から出会った音声が、ここに並びます。</p><div class="collection-progress"><span id="collectionCount" role="status">収集状況を読み込み中…</span><progress id="collectionBar" max="3" value="0" aria-label="無料ボイスの収集状況"></progress></div><ul id="collection" aria-label="無料ボイスの図鑑"></ul></section>
+<section class="card"><h2>📖 秘宝図鑑</h2><p class="muted">竜の卵から出会った秘宝を、収蔵室でお楽しみください。</p><div class="collection-progress"><span id="collectionCount" role="status">収集状況を読み込み中…</span><progress id="collectionBar" max="3" value="0" aria-label="無料ボイスの収集状況"></progress></div><div class="showcase-room" data-room="voice"><h3 class="showcase-label">音声収蔵室 · VOICE GALLERY</h3><ul id="collection" aria-label="無料ボイスの展示棚"></ul><div id="relicDetail" class="relic-detail" hidden></div></div></section>
 <section class="card"><h2>⚠️ 試作版について</h2><p class="notice">無料ガチャの試験記録をGoogleアカウントに結び付けて共有します。引き継ぎページで追加したボイスと抽選済みの日付も表示されます。元の宝物庫の端末記録は残ります。ログインした本人の記録だけを閲覧・作成できます。抽選の公平性や日付の強制はサーバー側で検証していないため、本番の特典配布には使えません。特典ガチャは停止中です。音声ファイルはURLを知る人が直接アクセスできます。</p></section>
 <footer>紫竜院家宝物庫 · 無料ガチャ · DESIGN C</footer></main>
 <script type="module">
@@ -274,21 +300,35 @@ function voiceControls(item){
 function render(){
   refreshFreeStatus();
   const collected=FREE.filter(item=>state.owned.includes(item.id)).length;
-  $('collectionCount').textContent=`無料ボイス ${collected} / ${FREE.length} 種類`; 
+  $('collectionCount').textContent=`無料ボイス ${collected} / ${FREE.length} 種類`;
   $('collectionBar').max=FREE.length;$('collectionBar').value=collected;
-  const list=$('collection');list.replaceChildren();
+  const list=$('collection'),detail=$('relicDetail');
+  detail.replaceChildren();detail.hidden=true;list.replaceChildren();
   for(const [index,item] of FREE.entries()){
     const owned=state.owned.includes(item.id);
     const li=document.createElement('li');li.className='relic-card'+(owned?'':' catalog-locked');
-    const head=document.createElement('div');head.className='relic-head';
-    const emblem=document.createElement('span');emblem.className='relic-emblem';emblem.setAttribute('aria-hidden','true');emblem.textContent=owned?'◆':'◇';
-    const meta=document.createElement('div');meta.className='relic-meta';
-    const number=document.createElement('span');number.className='relic-number';number.textContent=`TREASURE 0${index+1} / 0${FREE.length}`;
-    const title=document.createElement('h3');title.className='relic-title';title.textContent=owned?item.name:'まだ見ぬ秘宝';
+    const display=document.createElement(owned?'button':'div');display.className='relic-display';
+    const object=document.createElement('span');object.className='relic-object';object.setAttribute('aria-hidden','true');
+    if(owned){const crystal=document.createElement('span');crystal.className='relic-crystal jewel';crystal.style.position='relative';crystal.style.left='auto';crystal.style.top='auto';crystal.style.transform='none';object.append(crystal);}
+    const shelf=document.createElement('div');shelf.className='relic-shelf';shelf.setAttribute('aria-hidden','true');
+    const number=document.createElement('span');number.className='relic-number';number.textContent='TREASURE '+String(index+1).padStart(2,'0');
+    const title=document.createElement('div');title.className='relic-title';title.textContent=owned?item.name:'まだ見ぬ秘宝';
     const badge=document.createElement('span');badge.className='relic-state';badge.textContent=owned?'✦ 獲得済み':'🔒 未発見';
-    meta.append(number,title,badge);head.append(emblem,meta);li.append(head);
-    if(owned){const voice=voiceControls(item);if(voice)li.append(voice);}
-    else{const hint=document.createElement('p');hint.className='relic-hint';hint.textContent='竜の卵から出会える日をお楽しみに。';li.append(hint);}
+    display.append(object,shelf,number,title,badge);li.append(display);
+    if(owned){
+      display.type='button';display.setAttribute('aria-controls','relicDetail');display.setAttribute('aria-expanded','false');
+      display.onclick=()=>{
+        const wasOpen=display.getAttribute('aria-expanded')==='true';
+        list.querySelectorAll('button[aria-expanded]').forEach(b=>b.setAttribute('aria-expanded','false'));
+        detail.replaceChildren();detail.hidden=true;
+        if(wasOpen)return;
+        display.setAttribute('aria-expanded','true');
+        const heading=document.createElement('h3');heading.textContent=item.name;
+        const close=document.createElement('button');close.type='button';close.className='secondary';close.textContent='展示詳細を閉じる';
+        close.onclick=()=>{detail.replaceChildren();detail.hidden=true;display.setAttribute('aria-expanded','false');display.focus();};
+        detail.append(heading);const voice=voiceControls(item);if(voice)detail.append(voice);detail.append(close);detail.hidden=false;heading.tabIndex=-1;heading.focus();
+      };
+    }
     list.append(li);
   }
 }
