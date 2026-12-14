@@ -459,10 +459,21 @@ onAuthStateChanged(auth,user=>{
   if(user)syncState();
 },error=>authDisplay('認証状態を確認できません：'+(error.code||error.message)));
 refreshFreeStatus();
-setInterval(()=>{refreshFreeStatus();syncState();},30000);
-window.addEventListener('focus',()=>{refreshFreeStatus();syncState();});
-window.addEventListener('pageshow',()=>{refreshFreeStatus();syncState();});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){refreshFreeStatus();syncState();}});
+// Keep the local date display fresh; only fetch cloud history while visible.
+let lastResumeSync=0;
+function resumeSync(){
+  refreshFreeStatus();
+  if(!currentUser||document.visibilityState!=='visible')return;
+  const now=Date.now();
+  if(now-lastResumeSync<5000)return;
+  lastResumeSync=now;
+  syncState();
+}
+setInterval(refreshFreeStatus,30000);
+setInterval(resumeSync,120000);
+window.addEventListener('focus',resumeSync);
+window.addEventListener('pageshow',resumeSync);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')resumeSync();});
 
 </script><script id="maison-transition-script">
 (function(){const gate=document.getElementById('maison-gate'), reduced=matchMedia('(prefers-reduced-motion: reduce)'), key='maison-gate-arrival-v1';let busy=false;
