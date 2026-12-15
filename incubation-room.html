@@ -16,11 +16,13 @@ for(let i=0;i<5;i++){
 }
 const eggs=[];for(let i=0;i<3;i++){const p=new T.Group();p.position.set((i-1)*2.25,0,-.5+Math.abs(i-1)*.5);scene.add(p);for(const x of [-.65,.65])for(const z of [-.42,.42])box(x,.33,z,.13,.65,.13,wood,p);ball(0,.65,0,.95,.35,.68,wood,p);for(let j=0;j<5;j++){const r=ring(0,.52+j*.095,0,.83,.045,honey,p);r.scale.y=.73;}ball(0,.87,0,.82,.18,.57,lav,p);const e=ball(0,1.25,0,.36,.51,.36,cream,p);e.userData.index=i;eggs.push(e);}
 const bed=new T.Group();bed.position.set(3.7,0,-2.8);scene.add(bed);box(0,.25,0,1.7,.35,1.1,wood,bed);ball(0,.48,0,.83,.19,.53,cream,bed);ball(.45,.59,0,.3,.14,.42,lav,bed);box(-.2,.62,0,.8,.13,.88,lav,bed);const milk=new T.Group();scene.add(milk);const feet=[],arms=[];for(const side of [-1,1]){const foot=ball(side*.19,.105,.17,.135,.105,.18,cream,milk);feet.push(foot);}ball(0,.38,0,.43,.38,.39,cream,milk);ball(0,.68,.08,.42,.37,.38,cream,milk);for(const s of [-1,1]){ball(s*.16,.72,.39,.065,.085,.035,mat(0x536b8b),milk);ball(s*.16,.75,.416,.022,.025,.012,white,milk);arms.push(ball(s*.32,.4,.15,.16,.13,.18,cream,milk));ball(s*.39,.55,-.12,.23,.16,.08,lav,milk);const horn=mesh(new T.ConeGeometry(.09,.22,16),honey,s*.22,.99,0,milk);horn.rotation.z=-s*.25;}ball(0,.61,.44,.035,.018,.02,dark,milk);ball(0,.32,-.39,.12,.12,.28,cream,milk);const bottle=mesh(new T.CylinderGeometry(.11,.14,.32,20),white,3,.2,-2.2);ball(3,.4,-2.2,.09,.09,.09,honey);for(let i=0;i<7;i++){const x=-3.8+i*.26;box(x,.3,-3.4,.19,.52,.36,i%2?lav:cream);}box(-3,.62,-3.4,2,.12,.55,wood);const sparkles=[];const sparkleMat=new T.MeshBasicMaterial({color:0xffe6a5,transparent:true,opacity:.85});
-function hatch(e){const pos=e.getWorldPosition(new T.Vector3());e.visible=false;for(let i=0;i<12;i++){const o=mesh(new T.SphereGeometry(.035,8,6),sparkleMat,pos.x,pos.y,pos.z);o.castShadow=false;sparkles.push({o,start:performance.now(),a:i*Math.PI/6,p:pos.clone()})} $('msg').textContent='模擬孵化成功！ 小さな光が生まれました。';}
+const sparkleGeometry=new T.SphereGeometry(.035,8,6);
+function clearSparkles(){for(const q of sparkles)scene.remove(q.o);sparkles.length=0;}
+function hatch(e){if(!e.visible)return;const pos=e.getWorldPosition(new T.Vector3());e.visible=false;for(let i=0;i<12;i++){const o=mesh(sparkleGeometry,sparkleMat,pos.x,pos.y,pos.z);o.castShadow=false;sparkles.push({o,start:performance.now(),a:i*Math.PI/6,p:pos.clone()})} $('msg').textContent='模擬孵化成功！ 小さな光が生まれました。';}
 let angle=0,target=0,light=false;try{light=localStorage.getItem('maison-gem-quality')==='light'}catch{}
-function resize(){renderer.setPixelRatio(Math.min(devicePixelRatio,light?1:1.7));renderer.setSize(view.clientWidth,view.clientHeight);camera.aspect=view.clientWidth/view.clientHeight;camera.updateProjectionMatrix();renderer.shadowMap.enabled=!light;$('quality').textContent=light?'通常版へ':'ライト版へ'}
+function resize(){renderer.setPixelRatio(Math.min(devicePixelRatio,light?1:1.7));renderer.setSize(view.clientWidth,view.clientHeight);camera.aspect=view.clientWidth/view.clientHeight;camera.updateProjectionMatrix();renderer.shadowMap.enabled=!light;renderer.shadowMap.needsUpdate=true;$('quality').textContent=light?'通常版へ':'ライト版へ'}
 new ResizeObserver(resize).observe(view);resize();function syncQuality(){try{light=localStorage.getItem('maison-gem-quality')==='light';resize()}catch{}}window.addEventListener('storage',e=>{if(e.key==='maison-gem-quality'||e.key===null)syncQuality()});window.addEventListener('pageshow',syncQuality);$('quality').onclick=()=>{light=!light;try{localStorage.setItem('maison-gem-quality',light?'light':'high')}catch{}resize()};$('left').onclick=()=>target=Math.max(-.65,target-.25);$('right').onclick=()=>target=Math.min(.65,target+.25);$('time').onchange=()=>{const v=$('time').value;sun.intensity=v==='day'?2.15:v==='sunset'?1.2:.15;sun.color.set(v==='sunset'?0xffad78:0xffe6b8);ambient.intensity=v==='night'?.65:2;lamp.intensity=v==='night'?35:12;scene.background.set(v==='night'?0x49455b:0xfaf0e6);scene.fog.color.copy(scene.background)};
-const talk=()=>$('msg').textContent='ﾐﾙｸﾁｬﾝ ﾃﾞｽ! ﾀﾏｺﾞｻﾝ ﾈﾝﾈ ｼﾃﾏｽﾖ♡';$('milk').onclick=talk;$('reset').onclick=()=>{eggs.forEach(e=>e.visible=true);$('msg').textContent='模擬卵を揺り籠に戻しました。'};
+const talk=()=>$('msg').textContent='ﾐﾙｸﾁｬﾝ ﾃﾞｽ! ﾀﾏｺﾞｻﾝ ﾈﾝﾈ ｼﾃﾏｽﾖ♡';$('milk').onclick=talk;$('reset').onclick=()=>{clearSparkles();eggs.forEach(e=>e.visible=true);$('msg').textContent='模擬卵を揺り籠に戻しました。'};
 let drag=null;const canvas=renderer.domElement;canvas.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,a:target};canvas.setPointerCapture(e.pointerId)};canvas.onpointermove=e=>{if(drag)target=Math.max(-.65,Math.min(.65,drag.a+(drag.x-e.clientX)*.003))};canvas.onpointercancel=()=>drag=null;canvas.onpointerup=e=>{if(!drag)return;const moved=Math.hypot(e.clientX-drag.x,e.clientY-drag.y);drag=null;if(moved>8)return;const r=canvas.getBoundingClientRect(),ray=new T.Raycaster();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),camera);const hit=ray.intersectObjects(eggs.filter(o=>o.visible),false)[0];if(hit){hatch(hit.object);return}if(ray.intersectObject(milk,true).length)talk()};
 const milkRoute=[
   new T.Vector3(-2.35,.025,1.55),
@@ -33,6 +35,7 @@ const milkRoute=[
   new T.Vector3(-1.7,.025,1.18)
 ];
 const milkBaseY=.025;
+const milkDirection=new T.Vector3();
 let milkLeg=0,milkProgress=0,milkPauseUntil=performance.now()+900,lastT=performance.now(),milkYaw=0;
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 function updateMilk(now,dt){
@@ -55,7 +58,7 @@ function updateMilk(now,dt){
   }else{
     milk.position.copy(a);
   }
-  const dir=new T.Vector3().subVectors(b,a);
+  const dir=milkDirection.subVectors(b,a);
   const targetYaw=Math.atan2(dir.x,dir.z);
   milkYaw+=(((targetYaw-milkYaw+Math.PI*3)%(Math.PI*2))-Math.PI)*.09;
   milk.rotation.y=milkYaw + (moving?Math.sin(now*.01)*.03:Math.sin(now*.006)*.01);
@@ -65,16 +68,19 @@ function updateMilk(now,dt){
   feet.forEach((f,i)=>{const p=gait+i*Math.PI;f.position.z=.17+Math.cos(p)*.095*strength;f.position.y=.105+Math.max(0,Math.sin(p))*.085*strength;});
   arms.forEach((a,i)=>{a.position.z=.15-Math.cos(gait+i*Math.PI)*.045*strength;});
 }
+let lastFrame=0;
 renderer.setAnimationLoop(t=>{
   if(document.hidden)return;
-  const now=performance.now(),dt=Math.min(34,now-lastT);lastT=now;
+  if(light&&t-lastFrame<32)return;
+  lastFrame=t;
+  const now=performance.now(),dt=Math.min(50,now-lastT);lastT=now;
   angle+=(target-angle)*.075;
   camera.position.set(Math.sin(angle)*10,5.1,Math.cos(angle)*10);
   camera.lookAt(0,1.5,-.7);
   updateMilk(now,dt);
   stars.forEach((star,i)=>{star.material.emissiveIntensity=.48+.13*Math.sin(now*.0012+i*1.7);});
   const night=$('time').value==='night';lamp.intensity=(night?35:12)*(1+(document.getElementById('music').getAttribute('aria-pressed')==='true'?.025*Math.sin(now*.001):0));
-  for(let i=sparkles.length-1;i>=0;i--){const q=sparkles[i],d=(performance.now()-q.start)/1000;if(d>1.4){scene.remove(q.o);q.o.geometry.dispose();sparkles.splice(i,1);continue}q.o.position.set(q.p.x+Math.cos(q.a)*d*.55,q.p.y+d*.7,q.p.z+Math.sin(q.a)*d*.55);q.o.scale.setScalar(Math.max(.01,1-d/1.4));}
+  for(let i=sparkles.length-1;i>=0;i--){const q=sparkles[i],d=(performance.now()-q.start)/1000;if(d>1.4){scene.remove(q.o);sparkles.splice(i,1);continue}q.o.position.set(q.p.x+Math.cos(q.a)*d*.55,q.p.y+d*.7,q.p.z+Math.sin(q.a)*d*.55);q.o.scale.setScalar(Math.max(.01,1-d/1.4));}
   renderer.render(scene,camera)
 });}catch(e){$('view').textContent='3Dの読み込みに失敗しました。インターネット接続とWebGL対応ブラウザをご確認ください。';console.error(e)}
 </script><script>
