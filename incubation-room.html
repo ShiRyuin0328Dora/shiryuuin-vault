@@ -68,9 +68,9 @@ function updateMilk(now,dt){
   feet.forEach((f,i)=>{const p=gait+i*Math.PI;f.position.z=.17+Math.cos(p)*.095*strength;f.position.y=.105+Math.max(0,Math.sin(p))*.085*strength;});
   arms.forEach((a,i)=>{a.position.z=.15-Math.cos(gait+i*Math.PI)*.045*strength;});
 }
-let lastFrame=0;
-renderer.setAnimationLoop(t=>{
-  if(document.hidden)return;
+let lastFrame=0,roomVisible=true,loopRunning=false;
+const drawFrame=t=>{
+  if(document.hidden||!roomVisible)return;
   if(light&&t-lastFrame<32)return;
   lastFrame=t;
   const now=performance.now(),dt=Math.min(50,now-lastT);lastT=now;
@@ -82,7 +82,10 @@ renderer.setAnimationLoop(t=>{
   const night=$('time').value==='night';lamp.intensity=(night?35:12)*(1+(document.getElementById('music').getAttribute('aria-pressed')==='true'?.025*Math.sin(now*.001):0));
   for(let i=sparkles.length-1;i>=0;i--){const q=sparkles[i],d=(performance.now()-q.start)/1000;if(d>1.4){scene.remove(q.o);sparkles.splice(i,1);continue}q.o.position.set(q.p.x+Math.cos(q.a)*d*.55,q.p.y+d*.7,q.p.z+Math.sin(q.a)*d*.55);q.o.scale.setScalar(Math.max(.01,1-d/1.4));}
   renderer.render(scene,camera)
-});}catch(e){
+};
+function syncLoop(){const active=!document.hidden&&roomVisible;if(active===loopRunning)return;loopRunning=active;lastT=performance.now();lastFrame=0;renderer.setAnimationLoop(active?drawFrame:null);}
+if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{roomVisible=entries[0].isIntersecting;syncLoop();});observer.observe(view);}
+document.addEventListener('visibilitychange',syncLoop);window.addEventListener('pagehide',()=>{loopRunning=false;renderer.setAnimationLoop(null);});window.addEventListener('pageshow',syncLoop);syncLoop();}catch(e){
   console.error(e);
   const view=$('view');
   view.classList.add('fallback-room');
